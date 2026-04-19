@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+{% block title %}Sign In — VentureLink{% endblock %}
+
+{% block extra_head %}
+<style>
+    .auth-wrap {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6rem;
+        min-height: calc(100vh - 120px);
+        align-items: center;
+    }
+
+    .auth-hero { padding-right: 2rem; }
+
+    .auth-hero .eyebrow {
+        font-size: 0.7rem;
+        font-weight: 500;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 1.5rem;
+        display: block;
+    }
+
+    .auth-hero h1 { margin-bottom: 1.5rem; }
+
+    .auth-hero p {
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.7;
+        max-width: 380px;
+    }
+
+    .auth-form { max-width: 400px; }
+
+    .auth-form h2 {
+        margin-bottom: 2.5rem;
+        font-family: var(--font-display);
+        font-size: 1.4rem;
+        font-weight: 400;
+    }
+
+    .auth-footer {
+        margin-top: 2rem;
+        font-size: 0.85rem;
+        color: var(--muted);
+    }
+
+    .auth-footer a { color: var(--ink); }
+
+    .hero-stat {
+        display: flex;
+        gap: 3rem;
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--rule);
+    }
+
+    .stat-num {
+        font-family: var(--font-display);
+        font-size: 2rem;
+        font-weight: 600;
+        display: block;
+        line-height: 1;
+        margin-bottom: 0.3rem;
+    }
+
+    .stat-label {
+        font-size: 0.75rem;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+    }
+
+    @media (max-width: 700px) {
+        .auth-wrap { grid-template-columns: 1fr; gap: 3rem; }
+        .auth-hero { display: none; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+    <div class="auth-hero">
+        <span class="eyebrow">Where capital meets vision</span>
+        <h1>Connect with the right partner.</h1>
+        <p>VentureLink cuts through the noise — swipe on startups and investors who match your thesis, stage, and ambition.</p>
+        <div class="hero-stat">
+            <div>
+                <span class="stat-num">2.4K</span>
+                <span class="stat-label">Active founders</span>
+            </div>
+            <div>
+                <span class="stat-num">800+</span>
+                <span class="stat-label">Investors</span>
+            </div>
+            <div>
+                <span class="stat-num">$1.2B</span>
+                <span class="stat-label">Raised via matches</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="auth-form">
+        <h2>Sign in to your account</h2>
+        <form method="POST">
+            {{ form.hidden_tag() }}
+            <div class="form-group">
+                {{ form.email.label }}
+                {{ form.email(placeholder='you@company.com') }}
+                {% for e in form.email.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+            </div>
+            <div class="form-group">
+                {{ form.password.label }}
+                {{ form.password(placeholder='••••••••') }}
+                {% for e in form.password.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+            </div>
+            <div style="margin-top: 2rem;">
+                {{ form.submit(class='btn') }}
+            </div>
+        </form>
+        <p class="auth-footer">
+            No account? <a href="{{ url_for('auth.register') }}">Create one</a>
+            &nbsp;&middot;&nbsp;
+            <a href="{{ url_for('auth.forgot_password') }}">Forgot password?</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

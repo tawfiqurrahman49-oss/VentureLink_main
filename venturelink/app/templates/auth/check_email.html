@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Check Your Email — VentureLink{% endblock %}
+
+{% block extra_head %}
+<style>
+    .verify-wrap {
+        max-width: 480px;
+        margin: 6rem auto;
+        text-align: center;
+    }
+    .verify-icon {
+        font-size: 3rem;
+        margin-bottom: 1.5rem;
+    }
+    .verify-wrap h1 { margin-bottom: 1rem; font-size: 2rem; }
+    .verify-wrap p { color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; }
+    .verify-wrap .email-highlight {
+        font-weight: 500;
+        color: var(--ink);
+    }
+    .resend-form { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--rule); }
+    .resend-form p { font-size: 0.85rem; margin-bottom: 1rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="verify-wrap">
+    <div class="verify-icon">&#9993;</div>
+    <span class="label">Almost there</span>
+    <h1>Check your inbox</h1>
+    <p>
+        We've sent a verification link to
+        {% if email %}
+        <span class="email-highlight">{{ email }}</span>.
+        {% else %}
+        your email address.
+        {% endif %}
+        Click the link in the email to activate your account.
+    </p>
+    <p>The link expires in 24 hours. Check your spam folder if you don't see it.</p>
+
+    <a href="{{ url_for('auth.login') }}" class="btn btn-ghost">Back to Sign In</a>
+
+    <div class="resend-form">
+        <p>Didn't receive the email?</p>
+        <form method="POST" action="{{ url_for('auth.resend_verification') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="email" value="{{ email }}">
+            <button type="submit" class="btn">Resend Verification Email</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

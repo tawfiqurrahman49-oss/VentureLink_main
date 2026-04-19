@@ -1,0 +1,303 @@
+{% extends 'base.html' %}
+{% block title %}VentureLink — Where Capital Meets Vision{% endblock %}
+
+{% block extra_head %}
+<style>
+    .hero {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6rem;
+        min-height: calc(100vh - 160px);
+        align-items: center;
+        padding: 2rem 0;
+    }
+
+    .hero-left h1 {
+        font-size: clamp(2.5rem, 6vw, 4.5rem);
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        margin-bottom: 1.5rem;
+    }
+
+    .hero-left h1 em {
+        font-style: italic;
+        color: var(--accent);
+    }
+
+    .hero-left p {
+        font-size: 1.05rem;
+        color: var(--muted);
+        line-height: 1.8;
+        max-width: 420px;
+        margin-bottom: 2.5rem;
+    }
+
+    .hero-actions {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+    }
+
+    .hero-actions .btn {
+        padding: 0.9rem 2.5rem;
+    }
+
+    .hero-actions .subtle {
+        font-size: 0.8rem;
+        color: var(--muted);
+        text-decoration: none;
+        letter-spacing: 0.05em;
+    }
+
+    .hero-actions .subtle:hover { color: var(--ink); }
+
+    /* STATS */
+    .hero-stats {
+        display: flex;
+        gap: 3rem;
+        margin-top: 4rem;
+        padding-top: 2.5rem;
+        border-top: 1px solid var(--rule);
+    }
+
+    .hero-stat-num {
+        font-family: var(--font-display);
+        font-size: 2.2rem;
+        font-weight: 600;
+        line-height: 1;
+        margin-bottom: 0.3rem;
+        display: block;
+    }
+
+    .hero-stat-label {
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+    }
+
+    /* RIGHT PANEL */
+    .hero-right {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        background: var(--rule);
+        border: 1px solid var(--rule);
+    }
+
+    .feature-item {
+        background: var(--card-bg);
+        padding: 2rem 2.5rem;
+        transition: background 0.15s;
+    }
+
+    .feature-item:hover { background: #fdfbf8; }
+
+    .feature-num {
+        font-family: var(--font-display);
+        font-size: 0.85rem;
+        font-style: italic;
+        color: var(--muted);
+        margin-bottom: 0.75rem;
+        display: block;
+    }
+
+    .feature-title {
+        font-family: var(--font-display);
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        letter-spacing: -0.02em;
+    }
+
+    .feature-desc {
+        font-size: 0.85rem;
+        color: var(--muted);
+        line-height: 1.6;
+    }
+
+    /* HOW IT WORKS */
+    .section {
+        margin-top: 8rem;
+        padding-top: 4rem;
+        border-top: 1px solid var(--rule);
+    }
+
+    .section-eyebrow {
+        font-size: 0.7rem;
+        font-weight: 500;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 1rem;
+        display: block;
+    }
+
+    .section h2 {
+        font-size: clamp(1.8rem, 4vw, 3rem);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        margin-bottom: 4rem;
+        max-width: 500px;
+    }
+
+    .steps-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1px;
+        background: var(--rule);
+        border: 1px solid var(--rule);
+    }
+
+    .step {
+        background: var(--card-bg);
+        padding: 2.5rem;
+    }
+
+    .step-num {
+        font-family: var(--font-display);
+        font-size: 3rem;
+        font-weight: 600;
+        color: var(--rule);
+        line-height: 1;
+        margin-bottom: 1.5rem;
+        display: block;
+    }
+
+    .step-title {
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+        letter-spacing: -0.02em;
+    }
+
+    .step-desc {
+        font-size: 0.85rem;
+        color: var(--muted);
+        line-height: 1.7;
+    }
+
+    /* CTA */
+    .cta {
+        margin-top: 8rem;
+        padding: 6rem 4rem;
+        background: var(--ink);
+        color: var(--paper);
+        text-align: center;
+    }
+
+    .cta h2 {
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        font-weight: 600;
+        font-style: italic;
+        letter-spacing: -0.03em;
+        margin-bottom: 1rem;
+        color: var(--paper);
+    }
+
+    .cta p {
+        font-size: 1rem;
+        color: #aaa;
+        margin-bottom: 2.5rem;
+    }
+
+    .cta .btn {
+        background: var(--paper);
+        color: var(--ink);
+        border-color: var(--paper);
+        padding: 0.9rem 2.5rem;
+    }
+
+    .cta .btn:hover {
+        background: transparent;
+        color: var(--paper);
+    }
+
+    @media (max-width: 768px) {
+        .hero { grid-template-columns: 1fr; gap: 3rem; min-height: auto; }
+        .steps-grid { grid-template-columns: 1fr; }
+        .hero-stats { gap: 2rem; }
+        .cta { padding: 4rem 2rem; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-left">
+        <h1>Where capital<br>meets <em>vision.</em></h1>
+        <p>VentureLink connects startups and investors through a smart, swipe-based discovery experience. Find your next partner in minutes, not months.</p>
+        <div class="hero-actions">
+            <a href="{{ url_for('auth.register') }}" class="btn">Get started</a>
+            <a href="{{ url_for('auth.login') }}" class="subtle">Already a member? Sign in →</a>
+        </div>
+        <div class="hero-stats">
+            <div>
+                <span class="hero-stat-num">2.4K</span>
+                <span class="hero-stat-label">Active founders</span>
+            </div>
+            <div>
+                <span class="hero-stat-num">800+</span>
+                <span class="hero-stat-label">Investors</span>
+            </div>
+            <div>
+                <span class="hero-stat-num">$1.2B</span>
+                <span class="hero-stat-label">Raised via matches</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-right">
+        <div class="feature-item">
+            <span class="feature-num">01</span>
+            <div class="feature-title">Smart matching</div>
+            <p class="feature-desc">We surface the right investors for your stage, industry, and check size — no cold emails required.</p>
+        </div>
+        <div class="feature-item">
+            <span class="feature-num">02</span>
+            <div class="feature-title">Mutual interest only</div>
+            <p class="feature-desc">Conversations only happen when both sides connect. No unwanted outreach, no noise.</p>
+        </div>
+        <div class="feature-item">
+            <span class="feature-num">03</span>
+            <div class="feature-title">Built for speed</div>
+            <p class="feature-desc">Set up your profile in minutes and start discovering partners the same day.</p>
+        </div>
+    </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="section">
+    <span class="section-eyebrow">The process</span>
+    <h2>From profile to pitch in three steps.</h2>
+    <div class="steps-grid">
+        <div class="step">
+            <span class="step-num">01</span>
+            <div class="step-title">Build your profile</div>
+            <p class="step-desc">Tell us who you are — your industry, stage, thesis, and what you're looking for in a partner.</p>
+        </div>
+        <div class="step">
+            <span class="step-num">02</span>
+            <div class="step-title">Discover & connect</div>
+            <p class="step-desc">Browse curated profiles and swipe right on the ones that excite you. It only takes a second.</p>
+        </div>
+        <div class="step">
+            <span class="step-num">03</span>
+            <div class="step-title">Start the conversation</div>
+            <p class="step-desc">When there's mutual interest, you're matched. Reach out directly and take it from there.</p>
+        </div>
+    </div>
+</div>
+
+<!-- CTA -->
+<div class="cta">
+    <h2>Ready to find your match?</h2>
+    <p>Join thousands of founders and investors already on VentureLink.</p>
+    <a href="{{ url_for('auth.register') }}" class="btn">Create your profile</a>
+</div>
+
+{% endblock %}
