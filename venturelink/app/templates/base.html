@@ -219,6 +219,55 @@
 
         .tag.startup { border-color: #2d6a4f33; color: var(--success); background: #eaf4ee; }
         .tag.investor { border-color: #c8442a33; color: var(--accent); background: var(--accent-light); }
+
+        /* HAMBURGER */
+        .nav-hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            z-index: 200;
+        }
+
+        .nav-hamburger span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--ink);
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+        .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        @media (max-width: 640px) {
+            nav { padding: 0 1rem; }
+            main { padding: 2rem 1rem; }
+            .nav-hamburger { display: flex; }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 56px;
+                left: 0;
+                right: 0;
+                background: var(--paper);
+                border-bottom: 1px solid var(--rule);
+                flex-direction: column;
+                padding: 1rem 1.5rem 1.5rem;
+                gap: 0;
+                z-index: 150;
+            }
+            .nav-links.open { display: flex; }
+            .nav-links li { border-bottom: 1px solid var(--rule); }
+            .nav-links li:last-child { border-bottom: none; }
+            .nav-links a { display: block; padding: 0.75rem 0; font-size: 0.85rem; }
+            .btn { padding: 0.75rem 1.5rem; }
+        }
     </style>
     {% block extra_head %}{% endblock %}
 </head>
@@ -228,7 +277,10 @@
             Venture<span>Link</span>
         </a>
         {% if current_user.is_authenticated %}
-        <ul class="nav-links">
+        <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
             <li><a href="{{ url_for('swipe.deck') }}" {% if request.endpoint == 'swipe.deck' %}class="active"{% endif %}>Discover</a></li>
             <li><a href="{{ url_for('matches.list') }}" {% if request.endpoint == 'matches.list' %}class="active"{% endif %}>Matches</a></li>
             <li><a href="{{ url_for('profiles.edit') }}" {% if request.endpoint == 'profiles.edit' %}class="active"{% endif %}>Profile</a></li>
@@ -236,6 +288,24 @@
         </ul>
         {% endif %}
     </nav>
+    <script>
+        (function() {
+            const btn = document.getElementById('nav-hamburger');
+            const links = document.getElementById('nav-links');
+            if (btn && links) {
+                btn.addEventListener('click', function() {
+                    btn.classList.toggle('open');
+                    links.classList.toggle('open');
+                });
+                links.querySelectorAll('a').forEach(function(a) {
+                    a.addEventListener('click', function() {
+                        btn.classList.remove('open');
+                        links.classList.remove('open');
+                    });
+                });
+            }
+        })();
+    </script>
 
     <main>
         {% with messages = get_flashed_messages(with_categories=true) %}

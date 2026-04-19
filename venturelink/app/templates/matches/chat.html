@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}Chat with {{ other.profile.name }} — VentureLink{% endblock %}
+{% block title %}Chat with {{ other.profile.name if other.profile else other.email }} — VentureLink{% endblock %}
 
 {% block extra_head %}
 <style>
@@ -91,4 +91,83 @@
         flex: 1;
         padding: 0.75rem 1rem;
         border: 1px solid var(--rule);
-        border-radius: 4px;}
+        border-radius: 4px;
+        resize: none;
+        font-family: inherit;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        background: var(--card-bg);
+        color: var(--ink);
+    }
+
+    .chat-form textarea:focus {
+        outline: none;
+        border-color: var(--ink);
+    }
+
+    .chat-form .btn-send {
+        padding: 0.75rem 1.5rem;
+        background: var(--ink);
+        color: var(--paper);
+        border: none;
+        cursor: pointer;
+        font-size: 0.85rem;
+        font-weight: 500;
+        transition: opacity 0.15s;
+        white-space: nowrap;
+    }
+
+    .chat-form .btn-send:hover { opacity: 0.8; }
+
+    .no-messages {
+        text-align: center;
+        color: var(--muted);
+        font-style: italic;
+        font-size: 0.9rem;
+        margin: auto;
+    }
+
+    @media (max-width: 640px) {
+        .chat-header { flex-direction: column; gap: 0.5rem; align-items: flex-start; }
+        .chat-messages { max-height: 380px; padding: 1rem; }
+        .message { max-width: 85%; }
+        .chat-form { flex-direction: column; }
+        .chat-form .btn-send { width: 100%; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="chat-wrap">
+    <div class="chat-header">
+        <div>
+            <span class="label">Conversation</span>
+            <h1>{{ other.profile.name if other.profile else other.email }}</h1>
+        </div>
+        <a href="{{ url_for('matches.list') }}" class="back">← Back to matches</a>
+    </div>
+
+    <div class="chat-messages" id="chat-messages">
+        {% if messages %}
+            {% for msg in messages %}
+            <div class="message {{ 'mine' if msg.sender_id == current_user.id else 'theirs' }}">
+                <div class="message-bubble">{{ msg.body }}</div>
+                <span class="message-meta">{{ msg.created_at.strftime('%b %d, %H:%M') }}</span>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="no-messages">No messages yet. Say hello!</p>
+        {% endif %}
+    </div>
+
+    <form class="chat-form" method="POST" action="{{ url_for('matches.chat', match_id=match.id) }}">
+        <textarea name="body" rows="2" placeholder="Write a message…" required></textarea>
+        <button type="submit" class="btn-send">Send →</button>
+    </form>
+</div>
+
+<script>
+    const box = document.getElementById('chat-messages');
+    if (box) box.scrollTop = box.scrollHeight;
+</script>
+{% endblock %}

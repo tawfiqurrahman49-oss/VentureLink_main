@@ -153,6 +153,11 @@
         background: var(--success);
         border-radius: 50%;
     }
+
+    @media (max-width: 640px) {
+        .matches-header { flex-direction: column; gap: 0.5rem; align-items: flex-start; margin-bottom: 2rem; }
+        .matches-grid { grid-template-columns: 1fr; }
+    }
 </style>
 {% endblock %}
 

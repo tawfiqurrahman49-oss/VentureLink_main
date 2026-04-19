@@ -314,6 +314,16 @@
 
     .flying-left { animation: flyLeft 0.35s ease forwards; }
     .flying-right { animation: flyRight 0.35s ease forwards; }
+
+    @media (max-width: 768px) {
+        .deck-layout { grid-template-columns: 1fr; gap: 1.5rem; }
+        .deck-sidebar { display: none; }
+        .card-area { min-height: 420px; }
+        .swipe-card { max-width: 100%; padding: 1.5rem; }
+        .card-name { font-size: 1.35rem; }
+        .action-btns { margin-top: 1.25rem; gap: 2rem; }
+        .action-btn { width: 64px; height: 64px; font-size: 1.5rem; }
+    }
 </style>
 {% endblock %}
 
